@@ -66,7 +66,7 @@ using **standard ACLs + outbound route-maps** per neighbor.
 
 ## 🗺️ Topology
 
-![Topology](screenshots/two_path_selection_in_bgp_through_route-map.png)
+![Topology](screenshots/topology.png)
 
 ```
                         AS 10                                   AS 20
@@ -240,7 +240,7 @@ router bgp 20
 
 ### 🔸 Stage 1 — Building the route-map on R1
 
-![Route-map creation](screenshots/Screenshot_2026-11-15_230309.png)
+![Route-map creation](screenshots/01-r1-route-map-config.png)
 
 `route-map R1R4` was created with two sequences: `permit 10` (match ACL 1 → `set metric 100`) and `permit 20` (match ACL 2 → `set metric 50`). Saved with `do wr`.
 
@@ -248,7 +248,7 @@ router bgp 20
 
 ### 🔸 Stage 2 — Verify the ACLs on R1
 
-![ACLs](screenshots/Screenshot_2026-11-15_235325.png)
+![ACLs](screenshots/06-r1-access-lists.png)
 
 ```
 R1# show access-lists
@@ -270,7 +270,7 @@ Standard IP access list 2
 
 ### 🔸 Stage 3 — Verify the route-maps on R1
 
-![Route-maps](screenshots/Screenshot_2026-11-15_235300.png)
+![Route-maps](screenshots/05-r1-show-route-map.png)
 
 ```
 R1# show route-map
@@ -297,7 +297,7 @@ route-map R1R4, permit, sequence 20
 
 ### 🔸 Stage 4 — Verify route-map binding to neighbors
 
-![BGP config](screenshots/Screenshot_2026-11-15_235411.png)
+![BGP config](screenshots/07-r1-running-config-bgp.png)
 
 ```
 R1# show running-config | section bgp
@@ -315,7 +315,7 @@ router bgp 10
 
 ### 🔸 Stage 5 — R3 BGP table (the most important proof)
 
-![R3 BGP table](screenshots/Screenshot_2026-11-15_233632.png)
+![R3 BGP table](screenshots/02-r3-show-ip-bgp.png)
 
 ```
 R3# show ip bgp
@@ -356,7 +356,7 @@ R3# show ip bgp
 
 ### 🔸 Stage 6 — R3 routing table
 
-![R3 routing table](screenshots/Screenshot_2026-11-15_233713.png)
+![R3 routing table](screenshots/03-r3-show-ip-route.png)
 
 ```
 R3# show ip route
@@ -381,7 +381,7 @@ O     192.168.1.0/24 [110/30] via 3.1.1.2, Ethernet1/0
 
 ### 🔸 Stage 7 — Traceroute proves the real forwarding path
 
-![Traceroute](screenshots/Screenshot_2026-11-15_234232.png)
+![Traceroute](screenshots/04-r3-traceroute.png)
 
 ```
 R3# traceroute 192.1.17.1                 ◄ Group 1 → R1R2 path
@@ -472,14 +472,14 @@ clear ip bgp * soft out          ! re-send updates after changing a route-map
 📦 BGP-MED-Path-Selection-Route-Map
  ┣ 📜 README.md
  ┗ 📂 screenshots
-    ┣ 🖼️ two_path_selection_in_bgp_through_route-map.png   ← Topology
-    ┣ 🖼️ Screenshot_2026-11-15_230309.png                   ← Route-map creation
-    ┣ 🖼️ Screenshot_2026-11-15_235325.png                   ← show access-lists
-    ┣ 🖼️ Screenshot_2026-11-15_235300.png                   ← show route-map
-    ┣ 🖼️ Screenshot_2026-11-15_235411.png                   ← BGP config on R1
-    ┣ 🖼️ Screenshot_2026-11-15_233632.png                   ← R3 show ip bgp
-    ┣ 🖼️ Screenshot_2026-11-15_233713.png                   ← R3 show ip route
-    ┗ 🖼️ Screenshot_2026-11-15_234232.png                   ← Traceroute proof
+    ┣ 🖼️ topology.png   ← Topology
+    ┣ 🖼️ 01-r1-route-map-config.png                   ← Route-map creation
+    ┣ 🖼️ 02-r3-show-ip-bgp.png                   ← R3 show ip bgp
+    ┣ 🖼️ 03-r3-show-ip-route.png                   ← R3 show ip route
+    ┣ 🖼️ 04-r3-traceroute.png                   ← Traceroute proof
+    ┣ 🖼️ 05-r1-show-route-map.png                   ← show route-map
+    ┣ 🖼️ 06-r1-access-lists.png                   ← show access-lists
+    ┗ 🖼️ 07-r1-running-config-bgp.png                   ← BGP config on R1
 ```
 
 ---
